@@ -1,15 +1,24 @@
 <script lang="ts">
 	import '../app.css';
+	import { navigating } from '$app/state';
 	import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { data, children }: LayoutProps = $props();
 </script>
 
 <a class="skip-link" href="#main">Skip to content</a>
-<SiteHeader />
-<main id="main" class="container" tabindex="-1">
+<SiteHeader user={data.user} />
+
+{#if navigating.to}
+	<div class="loading" role="status">
+		<span class="bar" aria-hidden="true"></span>
+		<span class="visually-hidden">Loading…</span>
+	</div>
+{/if}
+
+<main id="main" class="container" tabindex="-1" aria-busy={navigating.to ? 'true' : undefined}>
 	{@render children()}
 </main>
 <SiteFooter />
@@ -34,5 +43,33 @@
 
 	main:focus {
 		outline: none;
+	}
+
+	.loading {
+		position: fixed;
+		top: 0;
+		right: 0;
+		left: 0;
+		z-index: 30;
+		height: 4px;
+		overflow: hidden;
+		background-color: var(--color-accent-soft);
+	}
+
+	.bar {
+		display: block;
+		width: 40%;
+		height: 100%;
+		background-color: var(--color-accent);
+		animation: slide 1s ease-in-out infinite;
+	}
+
+	@keyframes slide {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(250%);
+		}
 	}
 </style>
