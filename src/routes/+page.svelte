@@ -16,9 +16,10 @@
 			href: resolve('/2048')
 		},
 		{
-			title: 'Game 3: Coming soon',
-			description: 'Insert coin later.',
-			image: asset('images/locked.jpg')
+			title: 'Game 3: Battleship',
+			description: 'Hide your fleet and sink theirs. A two-player game with accounts and saved games.',
+			image: asset('images/battleship-preview.svg'),
+			href: resolve('/games/battleship')
 		},
 		{
 			title: 'Game 4: Coming soon',
@@ -37,7 +38,7 @@
 		<p class="eyebrow">Welcome to the arcade</p>
 		<h1>Hi, I'm Jake. I build small, careful things for the web.</h1>
 		<p class="lead">
-			This is my corner of the internet: a couple of puzzle games, plus a little about who I am
+			This is my corner of the internet: three games (one you play against a friend), plus a little about who I am
 			and how to reach me.
 		</p>
 		<p class="hero__buttons">
@@ -56,7 +57,7 @@
 
 <section aria-labelledby="games-heading">
 	<h2 id="games-heading">Now playing</h2>
-	<p>2 cabinets are plugged in. 2 more coming soon.</p>
+	<p>3 cabinets are plugged in. 1 more coming soon.</p>
 
 	<ul class="card-grid">
 		{#each games as game (game.title)}
