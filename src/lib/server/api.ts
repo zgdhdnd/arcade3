@@ -51,6 +51,6 @@ export function clearSession(cookies: Cookies) {
 	cookies.delete(SESSION_COOKIE, { path: '/' });
 }
 
-export function safeRedirect(target: string | null, fallback = '/'): string {
+export function safeRedirect(target: string | null, fallback = '/games/battleship'): string {
 	return target && target.startsWith('/') && !target.startsWith('//') ? target : fallback;
 }

@@ -25,6 +25,7 @@
 	{:else if page.status === 503}
 		<a class="button" href={page.url.pathname}>Try again</a>
 	{/if}
+	<a class="button button--secondary" href={resolve('/games/battleship')}>Back to Battleship</a>
 	<a class="button button--secondary" href={resolve('/')}>Home</a>
 </p>
 

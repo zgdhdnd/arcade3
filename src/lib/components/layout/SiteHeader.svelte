@@ -12,6 +12,7 @@
 		{ route: '/', label: 'Home' },
 		{ route: '/crossword', label: 'Crossword' },
 		{ route: '/2048', label: '2048' },
+		{ route: '/games/battleship', label: 'Battleship' },
 		{ route: '/about', label: 'About' },
 		{ route: '/contact', label: 'Contact' }
 	] as const;
